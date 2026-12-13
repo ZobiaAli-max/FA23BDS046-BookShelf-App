@@ -1,0 +1,29 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: shelf-db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: shelfdb
+    volumes:
+      - shelfdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    build: .
+    container_name: shelf-app
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: rootpass
+      DB_NAME: shelfdb
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  shelfdata:
