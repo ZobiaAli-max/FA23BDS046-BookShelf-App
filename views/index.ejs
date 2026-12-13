@@ -1,6 +1,6 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>BookShelf</title><style>body{font-family:Georgia,serif;max-width:850px;margin:30px auto}.error{color:#b00020}.msg{color:#0a7d2c}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px}</style></head><body>
 <nav><a id="nav-home" href="/">Home</a> | <a id="nav-about" href="/about">About</a></nav>
-<h1 id="app-heading">BookShelf - Zobia Akbar (FA23BDS046)</h1>
+<h1 id="app-heading">BookShelf - Zobia Akbar (FA23-BDS-046)</h1>
 <% if (msg) { %><p id="success-msg" class="msg"><%= msg %></p><% } %><% if (error) { %><p id="error-msg" class="error"><%= error %></p><% } %>
 <form id="add-form" method="POST" action="/add" novalidate><input id="title" name="title" placeholder="Book title"><input id="author" name="author" placeholder="Author"><select id="genre" name="genre"><option>Fiction</option><option>Non-Fiction</option><option>Science</option><option selected>Other</option></select><button id="add-btn" type="submit">Add Book</button></form>
 <form id="search-form" method="GET" action="/"><input id="search" name="q" value="<%= q %>" placeholder="Search books"><button id="search-btn" type="submit">Search</button></form>
