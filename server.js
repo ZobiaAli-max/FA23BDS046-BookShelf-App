@@ -3,6 +3,10 @@ const mysql = require('mysql2/promise');
 const app = express();
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: false }));
+// Evaluation changes this variable to verify the response-time alert.
+// Keep it at zero for normal operation and restore it after testing.
+const responseDelaySeconds = () => Math.max(0, Number.parseInt(process.env.RESPONSE_DELAY || '0', 10) || 0);
+const waitForResponseDelay = () => new Promise(resolve => setTimeout(resolve, responseDelaySeconds() * 1000));
 let pool;
 async function initDb() {
   for (let i = 0; i < 30; i++) {
@@ -16,6 +20,7 @@ async function initDb() {
 }
 const back = (res, key, text) => res.redirect('/?' + key + '=' + encodeURIComponent(text));
 app.get('/', async (req, res) => {
+  await waitForResponseDelay();
   const q = (req.query.q || '').trim();
   const [books] = q ? await pool.query('SELECT * FROM books WHERE title LIKE ? ORDER BY id DESC', ['%' + q + '%']) : await pool.query('SELECT * FROM books ORDER BY id DESC');
   res.render('index', { books, q, msg: req.query.msg || '', error: req.query.error || '' });
